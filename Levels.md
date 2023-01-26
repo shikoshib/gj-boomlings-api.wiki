@@ -302,7 +302,7 @@ Returns the level object.
 There's a `getMapPacks()` function to get the info about map packs.
 
 ## Parameters
-`page` (optional) - the search page.
+`page` (optional) - the search page. Defaults to 1.
 
 ## Example
 ```js
@@ -463,9 +463,9 @@ You can use a `getComments()` function to get the level comments.
 ## Parameters
 `level` - the level ID to get the comments from.
 
-`page` (optional) - the comments page.
+`page` (optional) - the comments page. Defaults to 1.
 
-`mode` (optional) - the searching mode. 0 for recent, 1 for most liked.
+`mode` (optional) - the searching mode. 0 for recent, 1 for most liked. Defaults to 1.
 
 ## Example
 ```js
@@ -570,6 +570,681 @@ Returns an array of comment objects.
 ]
 ```
 
----
+# Searching levels
+The `searchLevels()` function can be used to search levels by a specified query.
 
-This documentation is currently under development. So there's might not be some useful info as of now.
+The levels provided by this function don't have the pointercrate position, I did so just to make it work really fast.
+
+## Parameters
+`query` - the searching query.
+
+`page` (optional) - the search page. Defaults to 1.
+
+## Example
+```js
+const gd = require("gj-boomlings-api");
+gd.searchLevels(42584142).then(console.log);
+```
+
+## Response
+Returns an array of level objects.
+```json
+[
+  {
+    "id": 26681070,
+    "name": "Sonic Wave",
+    "description": "Mythical Demon by Cyclic! Video on my YouTube.",
+    "level_version": 13,
+    "difficulty": "Extreme Demon",
+    "stars": 10,
+    "downloads": 18048323,
+    "likes": 649934,
+    "disliked": false,
+    "length": "XL",
+    "demon": true,
+    "featured": true,
+    "epic": false,
+    "objects": 24957,
+    "stars_requested": 10,
+    "game_version": "2.1",
+    "copied": 8585365,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "lSunix",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 28250365,
+    "name": "Sonic wave noclip",
+    "description": "Have fun! Message me or comment if there are any bugs.Update 9 - Fixed 64% bug.",
+    "level_version": 10,
+    "difficulty": "Harder",
+    "stars": 0,
+    "downloads": 1952477,
+    "likes": 92093,
+    "disliked": false,
+    "length": "XL",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 65535,
+    "stars_requested": 1,
+    "game_version": "2.1",
+    "copied": 8585365,
+    "large": true,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "Unary",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 13064746,
+    "name": "Sonic Wave",
+    "description": "Original Sonic Wave with NO SECRET WAY. Rate Demon & Pass is 666666.",
+    "level_version": 1,
+    "difficulty": "Insane",
+    "stars": 0,
+    "downloads": 1914965,
+    "likes": 85588,
+    "disliked": false,
+    "length": "XL",
+    "demon": false,
+    "featured": true,
+    "epic": false,
+    "objects": 0,
+    "stars_requested": 10,
+    "game_version": "2.0",
+    "copied": 8585365,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "Cyrillic",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 8777348,
+    "name": "Sonic Wave auto",
+    "description": "here is the hardest circles auto version tell me if there is any bugs enjoy  pass is 123456",
+    "level_version": 6,
+    "difficulty": "Hard",
+    "stars": 0,
+    "downloads": 1526648,
+    "likes": 61051,
+    "disliked": false,
+    "length": "XL",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 0,
+    "stars_requested": 0,
+    "game_version": "1.9",
+    "copied": 8585365,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "therealniloc",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 69685815,
+    "name": "Sonic Wave Infinity",
+    "description": "Legendary Demon by APTeam. Verified by Xanii. Legacy mode can be enabled with LDM Checkbox. OG Legacy Concept by Viprin. Version 1.9",
+    "level_version": 1,
+    "difficulty": "Extreme Demon",
+    "stars": 10,
+    "downloads": 1277663,
+    "likes": 58237,
+    "disliked": false,
+    "length": "XL",
+    "demon": true,
+    "featured": true,
+    "epic": false,
+    "objects": 65535,
+    "stars_requested": 10,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": true,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "APTeamOfficial",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 8933726,
+    "name": "Sonic Wave easy",
+    "description": "Back to the uglier, buggier and worser arrow placement version, you wanted it",
+    "level_version": 2,
+    "difficulty": "Harder",
+    "stars": 0,
+    "downloads": 1316214,
+    "likes": 46442,
+    "disliked": false,
+    "length": "XL",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 0,
+    "stars_requested": 7,
+    "game_version": "2.0",
+    "copied": 8585365,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "DerGamerTyp",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 22058345,
+    "name": "Sonic Wave Deluxe",
+    "description": "Collab between ToshDeluxe & Rustam. Verified by me. Video & Pass on my channel. A SW Version that doesn't require 100K Attempts! buff update",
+    "level_version": 3,
+    "difficulty": "Hard",
+    "stars": 0,
+    "downloads": 762942,
+    "likes": 45986,
+    "disliked": false,
+    "length": "XL",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 0,
+    "stars_requested": 10,
+    "game_version": "2.0",
+    "copied": 8585365,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "toshey",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 9032544,
+    "name": "Sonic Wave Auto",
+    "description": "Get ready to turn off your mouse and pretend you're actually decent at the game! Sorry I'm no longer fixing bugs ;(",
+    "level_version": 7,
+    "difficulty": "Hard",
+    "stars": 0,
+    "downloads": 797832,
+    "likes": 45015,
+    "disliked": false,
+    "length": "XL",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 21228,
+    "stars_requested": 1,
+    "game_version": "2.1",
+    "copied": 8585365,
+    "large": false,
+    "two_p": true,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "BlueTheSquid",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 68688849,
+    "name": "Sonic Wave Rebirth",
+    "description": "Collab with FunnyGame, Verified by Moosh.",
+    "level_version": 1,
+    "difficulty": "Extreme Demon",
+    "stars": 10,
+    "downloads": 1062133,
+    "likes": 30906,
+    "disliked": false,
+    "length": "XL",
+    "demon": true,
+    "featured": true,
+    "epic": true,
+    "objects": 52482,
+    "stars_requested": 10,
+    "game_version": "2.1",
+    "copied": 8585365,
+    "large": true,
+    "two_p": false,
+    "coins": 3,
+    "verified_coins": true,
+    "creator": "Serponge",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  },
+  {
+    "id": 37562566,
+    "name": "Sonic Wave auto",
+    "description": "it's an auto version of my favourite level",
+    "level_version": 1,
+    "difficulty": "Normal",
+    "stars": 0,
+    "downloads": 438229,
+    "likes": 27439,
+    "disliked": false,
+    "length": "XL",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 24646,
+    "stars_requested": 1,
+    "game_version": "2.1",
+    "copied": 8585365,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "SuperVegasXXX",
+    "song": {
+      "name": "F-777 - Sonic Blaster",
+      "id": 574484,
+      "artist": "F-777",
+      "artistId": 286,
+      "fileSize": "6.95 MB",
+      "link": "http://audio.ngfiles.com/574000/574484_F-777---Sonic-Blaster.mp3"
+    }
+  }
+]
+```
+
+# Getting someone's levels
+
+Based on searching levels, you can get someone's levels. To do this, you can use the `getUserLevels()` function.
+
+## Parameters
+`str` - the player's username or player ID. It's important for the player to be registered. (i think i'll fix it later for non-registered accounts)
+
+`page` (optional) - the searching page. Defaults to 1.
+
+## Example
+```js
+const gd = require("gj-boomlings-api");
+gd.getUserLevels("shikoshib").then(console.log);
+```
+
+## Response
+Returns an array of level objects.
+```json
+[
+  {
+    "id": 87807263,
+    "name": "Chushka Challenge",
+    "description": "263 attempts",
+    "level_version": 1,
+    "difficulty": "Unrated",
+    "stars": 0,
+    "downloads": 44,
+    "likes": 3,
+    "disliked": false,
+    "length": "Tiny",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 105,
+    "stars_requested": 0,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Stereo Madness",
+      "id": "Level 1",
+      "artist": "ForeverBound",
+      "link": "https://www.youtube.com/watch?v=JhKyKEDxo8Q"
+    }
+  },
+  {
+    "id": 87537414,
+    "name": "Pusab Rus",
+    "description": "(No description provided)",
+    "level_version": 2,
+    "difficulty": "Unrated",
+    "stars": 0,
+    "downloads": 26,
+    "likes": 1,
+    "disliked": false,
+    "length": "Tiny",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 98,
+    "stars_requested": 0,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Stereo Madness",
+      "id": "Level 1",
+      "artist": "ForeverBound",
+      "link": "https://www.youtube.com/watch?v=JhKyKEDxo8Q"
+    }
+  },
+  {
+    "id": 86867510,
+    "name": "lmao 123",
+    "description": "ну короче привет. если ты читаешь этот текст, то ты вообще крутыш. хорошего тебе дня 🙂👍. ",
+    "level_version": -1,
+    "difficulty": "Insane",
+    "stars": 0,
+    "downloads": 44,
+    "likes": -1,
+    "disliked": true,
+    "length": "XL",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 65534,
+    "stars_requested": 127,
+    "game_version": "2.1",
+    "copied": 14,
+    "large": true,
+    "two_p": false,
+    "coins": 5,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Unknown",
+      "id": "This song is not defined by RobTop. In game it returns \"Back on Track\".",
+      "artist": "DJVI",
+      "link": null
+    }
+  },
+  {
+    "id": 86733451,
+    "name": "mulpan challenge",
+    "description": "It's an average cube challenge, but you can't hit the dual portals, otherwise you die. hehehe >:] verified by me on mobile, ~200 atts",
+    "level_version": 1,
+    "difficulty": "Insane",
+    "stars": 0,
+    "downloads": 48,
+    "likes": 2,
+    "disliked": false,
+    "length": "Short",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 353,
+    "stars_requested": 0,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": false,
+    "two_p": false,
+    "coins": 2,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Kube! Theme",
+      "id": 1128307,
+      "artist": "shikoshib",
+      "artistId": 10001037,
+      "fileSize": "2.2 MB",
+      "link": "https://audio.ngfiles.com/1128000/1128307_Kube-Theme.mp3?f1651374478"
+    }
+  },
+  {
+    "id": 85555028,
+    "name": "Insanity Key",
+    "description": "(No description provided)",
+    "level_version": 1,
+    "difficulty": "Insane",
+    "stars": 0,
+    "downloads": 42,
+    "likes": 2,
+    "disliked": false,
+    "length": "Long",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 1362,
+    "stars_requested": 0,
+    "game_version": "2.1",
+    "copied": 83430836,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "The Key to the Insanity",
+      "id": 1126264,
+      "artist": "shikoshib",
+      "artistId": 10001037,
+      "fileSize": "7 MB",
+      "link": "https://audio.ngfiles.com/1126000/1126264_The-Key-to-the-Insanity.mp3?f1650579048"
+    }
+  },
+  {
+    "id": 82407080,
+    "name": "Cougar Clubstep",
+    "description": "yet another extreme demon // free to verify",
+    "level_version": 1,
+    "difficulty": "Harder",
+    "stars": 0,
+    "downloads": 73,
+    "likes": 6,
+    "disliked": false,
+    "length": "Long",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 0,
+    "stars_requested": 0,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Clubstep",
+      "id": "Level 14",
+      "artist": "DJ-Nate",
+      "link": "https://www.newgrounds.com/audio/listen/396093"
+    }
+  },
+  {
+    "id": 81304994,
+    "name": "paketik",
+    "description": "86 objects",
+    "level_version": 5,
+    "difficulty": "Hard",
+    "stars": 0,
+    "downloads": 155,
+    "likes": 19,
+    "disliked": false,
+    "length": "Medium",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 86,
+    "stars_requested": 0,
+    "game_version": "2.1",
+    "copied": 81304994,
+    "large": false,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Back 2 the Retro",
+      "id": 1099126,
+      "artist": "shikoshib",
+      "artistId": 10001037,
+      "fileSize": "9.21 MB",
+      "link": "https://audio.ngfiles.com/1099000/1099126_Back-2-the-Retro.mp3?f1640426505"
+    }
+  },
+  {
+    "id": 80679252,
+    "name": "Windows Animations",
+    "description": "why not",
+    "level_version": 1,
+    "difficulty": "Normal",
+    "stars": 0,
+    "downloads": 143,
+    "likes": 19,
+    "disliked": false,
+    "length": "Medium",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 65535,
+    "stars_requested": 1,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": true,
+    "two_p": false,
+    "coins": 0,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "The Key to the Insanity",
+      "id": 1126264,
+      "artist": "shikoshib",
+      "artistId": 10001037,
+      "fileSize": "7 MB",
+      "link": "https://audio.ngfiles.com/1126000/1126264_The-Key-to-the-Insanity.mp3?f1650579048"
+    }
+  },
+  {
+    "id": 80248211,
+    "name": "Lost or Not 2",
+    "description": "Ok, so I decided. Now the LoN trilogy is actually a dilogy. No part 3 // UPD: Added LDM and decorated a bit more",
+    "level_version": 3,
+    "difficulty": "Insane",
+    "stars": 0,
+    "downloads": 114,
+    "likes": 8,
+    "disliked": false,
+    "length": "Long",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 18092,
+    "stars_requested": 0,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": false,
+    "two_p": false,
+    "coins": 3,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Not Lost",
+      "id": 1107430,
+      "artist": "shikoshib",
+      "artistId": 10001037,
+      "fileSize": "8.5 MB",
+      "link": "https://audio.ngfiles.com/1107000/1107430_Not-Lost.mp3?f1643365615"
+    }
+  },
+  {
+    "id": 79650761,
+    "name": "Lost or Not",
+    "description": "I'm going to make a level trilogy with my own song. Part 2 soon!",
+    "level_version": 1,
+    "difficulty": "Harder",
+    "stars": 0,
+    "downloads": 145,
+    "likes": 14,
+    "disliked": false,
+    "length": "Long",
+    "demon": false,
+    "featured": false,
+    "epic": false,
+    "objects": 12020,
+    "stars_requested": 6,
+    "game_version": "2.1",
+    "copied": 0,
+    "large": false,
+    "two_p": false,
+    "coins": 3,
+    "verified_coins": false,
+    "creator": "shikoshib",
+    "song": {
+      "name": "Not Lost",
+      "id": 1107430,
+      "artist": "shikoshib",
+      "artistId": 10001037,
+      "fileSize": "8.5 MB",
+      "link": "https://audio.ngfiles.com/1107000/1107430_Not-Lost.mp3?f1643365615"
+    }
+  }
+]
+```
+
+That's it for levels.
