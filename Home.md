@@ -14,14 +14,11 @@
 # About
 **gj-boomlings-api** is a light-weight Node.js module that allows you to easily interact with Geometry Dash API.
 # Installation
-**Node.js 18.0.0 or newer is required.**
 ```
 npm i gj-boomlings-api
 yarn add gj-boomlings-api
 ```
 ## In browser...
-```html
-<script src="https://shikoshib.github.io/gba-max.min.js"></script>
-```
+Currently, it's impossible to use `gj-boomlings-api` due to browser limitations (more specifically, you can't send a request without a "User-Agent" header in the browser, which is very important). Though, you can set up a simple Node.js server that uses gj-boomlings-api, and you can fetch from there.
 # Contributing
-This package is being maintained only by [me](https://github.com/shikoshib), so I'd like to see if there are any bugs, cause I can just not notice them. If there are any bugs, please report them in the [issues](https://github.com/shikoshib/gj-boomlings-api/issues) tab.
+This package is being maintained only by [me](https://github.com/shikoshib), so I'd like to see if there are any bugs, cause I may not notice them. If there are any bugs, please report them in the [issues](https://github.com/shikoshib/gj-boomlings-api/issues) tab.
